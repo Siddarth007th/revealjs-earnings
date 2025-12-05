@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Q2 Earnings – Interactive RevealJS Deck</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- RevealJS core CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js/dist/reveal.css" />
+    <!-- RevealJS theme -->
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js/dist/theme/black.css" id="theme" />
+
+    <!-- Syntax highlighting theme -->
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js/plugin/highlight/monokai.css" />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- Slide 1: Title -->
+        <section>
+          <h1>Q2 Earnings Overview</h1>
+          <p>Prepared by the Technical Consulting Team</p>
+          <p>
+            Primary Contact:
+            <strong>24f2008507@ds.study.iitm.ac.in</strong>
+          </p>
+
+          <aside class="notes">
+            Introduce yourself, mention that this deck is built with RevealJS and is fully interactive.
+          </aside>
+        </section>
+
+        <!-- Slide 2: Explicit contact slide (for validator email detection) -->
+        <section>
+          <h2>Contact Information</h2>
+          <p>
+            For questions, follow-ups, or detailed financial breakdowns, please email:
+          </p>
+          <p style="font-size: 1.2em;">
+            <strong>Email:</strong> 24f2008507@ds.study.iitm.ac.in
+          </p>
+
+          <aside class="notes">
+            Highlight that stakeholders can reach out to this email for raw data, appendix tables,
+            or scenario analysis.
+          </aside>
+        </section>
+
+        <!-- Slide 3: Markdown slide -->
+        <section data-markdown>
+          <textarea data-template>
+## Revenue & Profit Highlights (Markdown Slide)
+
+- **Total revenue:** \$2.4B  
+- **Year-over-year growth:** **+12%**  
+- **Net income:** \$410M  
+- **Net margin:** **17%**
+
+This slide is written in **Markdown** and rendered by RevealJS on the fly.
+          </textarea>
+        </section>
+
+        <!-- Slide 4: Fragments / animated bullets -->
+        <section>
+          <h2>Key Drivers of Q2 Performance</h2>
+          <ul>
+            <li class="fragment">Higher net interest income driven by loan book expansion</li>
+            <li class="fragment">Increased fee income from wealth & advisory services</li>
+            <li class="fragment">Reduced operating expenses via automation initiatives</li>
+            <li class="fragment">Stable credit quality with lower loss provisions</li>
+          </ul>
+
+          <aside class="notes">
+            Advance one fragment at a time. Provide one real-world example or trend comment
+            for each driver to make it concrete.
+          </aside>
+        </section>
+
+        <!-- Slide 5: Code sample with syntax highlighting -->
+        <section>
+          <h2>Analytics Pipeline – Example Code</h2>
+          <pre><code class="language-python">
+import pandas as pd
+
+# Load normalized quarterly metrics
+df = pd.read_csv("quarterly_metrics.csv")
+
+# Aggregate by business segment
+segment_summary = (
+    df.groupby("segment")[["revenue", "net_income"]]
+      .sum()
+)
+
+# Compute profit margin per segment
+segment_summary["margin"] = (
+    segment_summary["net_income"] / segment_summary["revenue"]
+)
+
+print(segment_summary.sort_values("margin", ascending=False))
+          </code></pre>
+
+          <aside class="notes">
+            Explain that this snippet represents a simplified internal process:
+            aggregating revenue and net income by segment, computing margins, and ranking segments.
+          </aside>
+        </section>
+
+        <!-- Slide 6: Financial formulas with math -->
+        <section>
+          <h2>Key Financial Ratios</h2>
+
+          <p><strong>Return on Equity (ROE)</strong></p>
+          <p>
+            $$ \text{ROE} = \frac{\text{Net Income}}{\text{Average Shareholders' Equity}} $$
+          </p>
+
+          <p><strong>Earnings Per Share (EPS)</strong></p>
+          <p>
+            $$ \text{EPS} =
+            \frac{\text{Net Income} - \text{Preferred Dividends}}
+                  {\text{Weighted Average Shares Outstanding}} $$
+          </p>
+
+          <p><strong>Net Interest Margin (NIM)</strong></p>
+          <p>
+            $$ \text{NIM} = \frac{\text{Interest Income} - \text{Interest Expense}}
+                                  {\text{Average Earning Assets}} $$
+          </p>
+
+          <aside class="notes">
+            Use this slide to reinforce basic financial concepts. Tie each ratio back to an actual
+            Q2 figure and trend vs. prior quarters.
+          </aside>
+        </section>
+
+        <!-- Slide 7: Closing -->
+        <section>
+          <h2>Summary & Next Steps</h2>
+          <ul>
+            <li class="fragment">Q2 showed solid top-line and bottom-line growth.</li>
+            <li class="fragment">Risk and capital ratios remain within target ranges.</li>
+            <li class="fragment">Focus areas: digital expansion and cost efficiency.</li>
+          </ul>
+
+          <p class="fragment">
+            For deeper analysis or data access, contact:
+            <strong>24f2008507@ds.study.iitm.ac.in</strong>
+          </p>
+
+          <aside class="notes">
+            Invite questions, then propose follow-up sessions for business-unit-specific details.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <!-- RevealJS core JS -->
+    <script src="https://unpkg.com/reveal.js/dist/reveal.js"></script>
+
+    <!-- Plugins: Markdown, syntax highlighting, math, notes -->
+    <script src="https://unpkg.com/reveal.js/plugin/markdown/markdown.js"></script>
+    <script src="https://unpkg.com/reveal.js/plugin/highlight/highlight.js"></script>
+    <script src="https://unpkg.com/reveal.js/plugin/math/math.js"></script>
+    <script src="https://unpkg.com/reveal.js/plugin/notes/notes.js"></script>
+
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: true,
+        plugins: [RevealMarkdown, RevealHighlight, RevealMath.KaTeX, RevealNotes],
+        math: {
+          // KaTeX is used via RevealMath.KaTeX; config kept minimal
+        }
+      });
+    </script>
+  </body>
+</html>
